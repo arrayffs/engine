@@ -3,15 +3,20 @@
 
 #include <glm/glm.hpp>
 #include <Utility/GLConfig.h>
-//#include <imgui/imgui.h>
+#include <imgui_impl_glfw.h>
+
+#include "UI.h"
 
 class Window
 {
 protected:
   GLFWwindow* _handle { nullptr };
 
-  float _width  { 1800.f };
-  float _height { 0900.f };
+  int _width  { 1800 };
+  int _height { 900 };
+  
+  UI _ui{ };
+
 public:
   Window();
 
@@ -25,13 +30,16 @@ public:
 
   glm::vec2 calc_ndc();
 
-  float width() const { return _width; }
-  float height() const { return _height; }
+  inline GLFWwindow* get_handle() const { return _handle; }
+  inline UI* get_ui_handle() { return &_ui; }
 
-  void set_key_callback(GLFWkeyfun key_callback);
-  void set_cursor_pos_callback(GLFWcursorposfun cursor_position_callback);
-  void set_mouse_button_callback(GLFWmousebuttonfun mouse_button_callback);
-  void set_scroll_callback(GLFWscrollfun scroll_callback);
+  int width() const { return _width; }
+  int height() const { return _height; }
+
+  void add_key_callback(GLFWkeyfun key_callback);
+  void add_cursor_pos_callback(GLFWcursorposfun cursor_position_callback);
+  void add_mouse_button_callback(GLFWmousebuttonfun mouse_button_callback);
+  void add_scroll_callback(GLFWscrollfun scroll_callback);
 };
 
 #endif // !_WINDOW_H_

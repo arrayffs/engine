@@ -8,9 +8,12 @@ set(ENGINE_SOURCES
     src/CorePlugin/Camera/Camera.cpp
     src/CorePlugin/Camera/OrbitalCamera.cpp
     src/GameWorld/BaseObject.cpp
+    src/Lighting/Raycast/Raycast.cpp
     src/Lighting/Program.cpp
     src/Lighting/ProgramFactory.cpp
+    src/Material/Material.cpp
     src/Utility/Singleton.cpp
+    src/Window/UI.cpp
     src/Window/Window.cpp
 )
 
@@ -23,6 +26,8 @@ set(ENGINE_HEADERS
     Include/CorePlugin/Camera/OrbitalCamera.h
     Include/GameWorld/BaseObject.h
     Include/GameWorld/GameWorld.h
+    Include/Lighting/Raycast/Raycast.h
+    Include/Lighting/LightSource.h
     Include/Lighting/Program.h
     Include/Lighting/ProgramFactory.h
     Include/Material/Material.h
@@ -30,6 +35,7 @@ set(ENGINE_HEADERS
     Include/Utility/GLConfig.h
     Include/Utility/Logger.h
     Include/Utility/Singleton.h
+    Include/Window/UI.h
     Include/Window/Window.h
 )
 
@@ -47,9 +53,10 @@ target_link_libraries(engine
         glm
         glew
         glfw
+        assimp
+        imgui
     PRIVATE
         glad
-        assimp
         stb
         OpenGL::GL
 )

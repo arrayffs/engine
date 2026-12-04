@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Engine.h>
+#include <glm/glm.hpp>
 
 class Camera
 {
@@ -10,6 +10,7 @@ protected:
 
   Camera(glm::vec3 position, glm::vec3 target);
 public:
+  Camera() = default;
   virtual ~Camera() = default;
 
   virtual void look_at(glm::vec3 coordinate) = 0;
@@ -20,8 +21,8 @@ public:
   virtual void set_zoom(float zoom) = 0;
 
   void set_position(glm::vec3 position) { _position = position; }
+  void set_target(glm::vec3 target) { _target = target; }
 
   glm::vec3 get_position() const { return _position; }
   glm::vec3 get_target() const { return _target; }
-  
 };

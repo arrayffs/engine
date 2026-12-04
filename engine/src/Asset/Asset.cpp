@@ -11,10 +11,10 @@
 Asset::Asset()
 { }
 
-void Asset::draw(glm::vec3 position)
+void Asset::draw(glm::vec3 position, int program_id)
 {
   for (auto& mesh : _meshes)
-    mesh.render();
+    mesh.render(program_id);
 }
 
 Assimp::Importer importer;
@@ -41,10 +41,10 @@ Asset Asset::load_from_file(std::string filepath)
   for (unsigned int i = 0; i < scene->mNumMeshes; ++i) {
     aiMesh* amesh = scene->mMeshes[i];
 
-    //Material material(scene->mMaterials[amesh->mMaterialIndex]);
-    //if (!material.diffuse_tex.empty())  material.diffuse_tex = directory + material.diffuse_tex;
-    //if (!material.specular_tex.empty()) material.specular_tex = directory + material.specular_tex;
-    //if (!material.normal_tex.empty())   material.normal_tex = directory + material.normal_tex;
+    Material material(scene->mMaterials[amesh->mMaterialIndex]);
+    if (!material._diffuse_texture.empty())  material._diffuse_texture = directory + material._diffuse_texture;
+    if (!material._specular_texture.empty()) material._specular_texture = directory + material._specular_texture;
+    if (!material._normal_texture.empty())   material._normal_texture = directory + material._normal_texture;
 
     std::vector<vertex_t> vertices;
     vertices.reserve(amesh->mNumVertices);
@@ -76,7 +76,7 @@ Asset Asset::load_from_file(std::string filepath)
     //  CollisionRegistry::get_instance()->add_mesh(mesh.get());
 
     //meshes.push_back(std::move(mesh));
-    meshes.push_back(Mesh(vertices, indices));
+    meshes.push_back(Mesh(vertices, indices, material));
     if (i == 0) {
       bounding_box = meshes[0]._bounding_box;
     }
@@ -93,7 +93,7 @@ Asset Asset::load_from_file(std::string filepath)
       if (bounding_box.second.z < max.z) bounding_box.second.z = max.z;
     }
 
-    std::println("[?] Loaded mesh {}/{}", i + 1, scene->mNumMeshes);
+    //std::println("[?] Loaded mesh {}/{}", i + 1, scene->mNumMeshes);
   }
 
   Asset asset;

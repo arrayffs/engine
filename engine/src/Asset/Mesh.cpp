@@ -1,8 +1,8 @@
 #include <Asset/Mesh.h>
 #include <Utility/GLConfig.h>
 
-Mesh::Mesh(std::vector<vertex_t> vertexes, std::vector<uint32_t> indices)
-  : _vertex(std::move(vertexes)), _indices(std::move(indices))
+Mesh::Mesh(std::vector<vertex_t> vertexes, std::vector<uint32_t> indices, Material mat)
+  : _vertex(std::move(vertexes)), _indices(std::move(indices)), _material(std::move(mat))
 {
   glGenVertexArrays(1, &_vao);
   glBindVertexArray(_vao);
@@ -25,10 +25,10 @@ Mesh::Mesh(std::vector<vertex_t> vertexes, std::vector<uint32_t> indices)
   glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(vertex_t), (void*)offsetof(vertex_t, _tex));
 
 
-  glm::vec3 min = vertexes[0]._world;
-  glm::vec3 max = vertexes[0]._world;
+  glm::vec3 min = _vertex[0]._world;
+  glm::vec3 max = _vertex[0]._world;
 
-  for (auto& v : vertexes) {
+  for (auto& v : _vertex) {
     auto& w = v._world;
 
     if (min.x > w.x) min.x = w.x;
@@ -49,8 +49,9 @@ void Mesh::bind()
   glBindVertexArray(_vao);
 }
 
-void Mesh::render()
+void Mesh::render(int program_id)
 {
   bind();
+  _material.bind(program_id);
   glDrawElements(GL_TRIANGLES, _indices.size(), GL_UNSIGNED_INT, nullptr);
 }

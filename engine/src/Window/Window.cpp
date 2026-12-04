@@ -3,6 +3,7 @@
 #include <print>
 #include <string>
 #include <Utility/Logger.h>
+#include <Engine.h>
 
 Window::Window()
 {
@@ -19,7 +20,7 @@ Window::Window()
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
   glfwWindowHint(GLFW_SAMPLES, 16);
 
-  _handle = glfwCreateWindow(_width, _height, "ballsack", NULL, NULL);
+  _handle = glfwCreateWindow((int)_width, (int)_height, "ballsack", NULL, NULL);
   if (!_handle) {
     Logger::error("Window", "glfwCreateWindow() failed.");
     glfwTerminate();
@@ -27,7 +28,7 @@ Window::Window()
   }
 
   glfwMakeContextCurrent(_handle);
-  glfwSwapInterval(1);
+  glfwSwapInterval(0);
 #ifdef __unix__
   if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
     Logger::error("Window", "Failed to initialize GLAD.");
@@ -47,11 +48,10 @@ Window::Window()
 
   glEnable(GL_DEPTH_TEST);
   glEnable(GL_MULTISAMPLE);
-  //glEnable(GL_FRAMEBUFFER_SRGB);
 
+  _ui.init(_handle);
 
   Logger::message("Window", "Created successfully");
-  return;
 }
 
 bool Window::should_close()
@@ -96,22 +96,30 @@ glm::vec2 Window::calc_ndc()
   );
 }
 
-void Window::set_key_callback(GLFWkeyfun key_callback)
+void Window::add_key_callback(GLFWkeyfun key_callback)
 {
+  ImGui_ImplGlfw_RestoreCallbacks(_handle);
   glfwSetKeyCallback(_handle, key_callback);
+  ImGui_ImplGlfw_InstallCallbacks(_handle);
 }
 
-void Window::set_cursor_pos_callback(GLFWcursorposfun cursor_position_callback)
+void Window::add_cursor_pos_callback(GLFWcursorposfun cursor_position_callback)
 {
+  ImGui_ImplGlfw_RestoreCallbacks(_handle);
   glfwSetCursorPosCallback(_handle, cursor_position_callback);
+  ImGui_ImplGlfw_InstallCallbacks(_handle);
 }
 
-void Window::set_mouse_button_callback(GLFWmousebuttonfun mouse_button_callback)
+void Window::add_mouse_button_callback(GLFWmousebuttonfun mouse_button_callback)
 {
+  ImGui_ImplGlfw_RestoreCallbacks(_handle);
   glfwSetMouseButtonCallback(_handle, mouse_button_callback);
+  ImGui_ImplGlfw_InstallCallbacks(_handle);
 }
 
-void Window::set_scroll_callback(GLFWscrollfun scroll_callback)
+void Window::add_scroll_callback(GLFWscrollfun scroll_callback)
 {
+  ImGui_ImplGlfw_RestoreCallbacks(_handle);
   glfwSetScrollCallback(_handle, scroll_callback);
+  ImGui_ImplGlfw_InstallCallbacks(_handle);
 }

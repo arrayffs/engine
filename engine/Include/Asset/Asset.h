@@ -12,7 +12,7 @@ public:
   std::pair<glm::vec3, glm::vec3> _bounding_box{ };
 
   Asset();
-  void draw(glm::vec3 position);
+  void draw(glm::vec3 position, int program_id);
 
   static Asset load_from_file(std::string path);
 };

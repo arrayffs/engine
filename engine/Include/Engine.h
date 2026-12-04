@@ -6,9 +6,12 @@
 #include <GameWorld/GameWorld.h>
 #include <Window/Window.h>
 #include <Utility/Logger.h>
+#include <CorePlugin/Camera/Camera.h>
 
 #include <glm/glm.hpp>
 #include <glm/ext.hpp>
+
+#include <utility>
 
 class Engine
   : public Singleton<Engine>
@@ -18,6 +21,7 @@ protected:
   AssetManager* _asset_manager  { AssetManager::inst() };
   Window _window  { };
   GameWorld _world  { };
+  Camera* _main_camera { nullptr };
 
   glm::mat4 _model = glm::mat4(1.f);
   glm::mat4 _view = glm::lookAt(
@@ -27,6 +31,7 @@ protected:
   );
 
   glm::mat4 _proj = glm::perspective(glm::radians(45.f), 16.f / 9.f, 0.1f, 100.f);
+  std::vector<std::function<void()>> _ui_layers{ };
 
 public:
   glm::mat4& get_model()  { return _model; }
@@ -36,6 +41,10 @@ public:
   Window* get_window_instance() { return &_window; }
   GameWorld* get_gameworld_instance() { return &_world; }
 
+  void set_main_camera(Camera* camera) {
+    _main_camera = camera;
+  }
+
   void set_view(const glm::mat4& view) { _view = view; }
   void set_proj(const glm::mat4& proj) { _proj = proj; }
 
@@ -44,11 +53,7 @@ public:
 
   bool draw_frame();
 
-  void set_key_callback(GLFWkeyfun key_callback) { _window.set_key_callback(key_callback); }
-  void set_cursor_pos_callback(GLFWcursorposfun cursor_position_callback) { _window.set_cursor_pos_callback(cursor_position_callback); }
-  void set_mouse_button_callback(GLFWmousebuttonfun mouse_button_callback) { _window.set_mouse_button_callback(mouse_button_callback); }
-  void set_scroll_callback(GLFWscrollfun scroll_callback) { _window.set_scroll_callback(scroll_callback); }
-
+  void register_ui_layer(std::function<void()> function);
 };
 
 #endif // !_ENGINE_H_

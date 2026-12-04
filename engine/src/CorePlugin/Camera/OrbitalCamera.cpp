@@ -1,5 +1,6 @@
 #include <CorePlugin/Camera/OrbitalCamera.h>
 #include <cmath>
+#include <glm/ext.hpp>
 
 namespace
 {

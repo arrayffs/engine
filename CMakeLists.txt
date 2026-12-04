@@ -63,6 +63,19 @@ target_include_directories(glm SYSTEM INTERFACE ${VENDOR_DIR}/glm/Include)
 add_library(stb INTERFACE)
 target_include_directories(stb SYSTEM INTERFACE ${VENDOR_DIR}/stb/Include)
 
+add_library(imgui OBJECT
+    ${VENDOR_DIR}/imgui/src/imgui.cpp
+    ${VENDOR_DIR}/imgui/src/imgui_demo.cpp
+    ${VENDOR_DIR}/imgui/src/imgui_draw.cpp
+    ${VENDOR_DIR}/imgui/src/imgui_tables.cpp
+    ${VENDOR_DIR}/imgui/src/imgui_widgets.cpp
+    ${VENDOR_DIR}/imgui/src/imgui_impl_glfw.cpp
+    ${VENDOR_DIR}/imgui/src/imgui_impl_opengl3.cpp
+)
+target_include_directories(imgui SYSTEM PUBLIC ${VENDOR_DIR}/imgui/Include)
+target_link_libraries(imgui PUBLIC glfw OpenGL::GL)
+set_target_properties(imgui PROPERTIES FOLDER "Vendor")
+
 add_subdirectory(engine)
 add_subdirectory(editor)
 

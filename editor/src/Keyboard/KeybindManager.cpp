@@ -1,3 +1,5 @@
+#pragma warning (disable: 4100)
+
 #include "KeybindManager.h"
 
 #include <Window/Window.h>
@@ -123,23 +125,33 @@ namespace keybind_manager {
       else if (pressed) pressed = false;
     }
 
-    { // move - disabled bcs no more panning ill redo this eventually
-      /*static bool pressed = false;
-      static glm::vec2 last_point = glm::vec2(0.f);
-      if (keybind_manager::mmb_down()) {
-        if (!pressed) {
-          last_point = keybind_manager::cursor_pos();
-          pressed = true;
-        }
-        else {
-          glm::vec2 current_point = keybind_manager::cursor_pos();
-          glm::vec2 diff = current_point - last_point;
-          orbital_camera->move({ 0.1f * diff.x, -0.1f * diff.y, 0.1f * diff.x });
+    { // move
+      static glm::vec2 start  { glm::vec2(0.f) };
+      static bool was_down    { false };
 
-          last_point = current_point;
+      if (keybind_manager::mmb_down()) {
+        if (!was_down) {
+          start = keybind_manager::cursor_pos();
+          was_down = true;
         }
+        glm::vec2 d = keybind_manager::cursor_pos() - start;
+
+        glm::vec3 target = g_editor::camera.get_target();
+        glm::vec3 position = g_editor::camera.get_position();
+
+        glm::vec3 forward = glm::normalize(target - position);
+        glm::vec3 right = glm::normalize(glm::cross(forward, glm::vec3(0.f, 1.f, 0.f)));
+        glm::vec3 up = glm::normalize(glm::cross(right, forward));
+
+        constexpr float pan_speed = 0.01f;
+        glm::vec3 pan_offset = (-right * d.x * pan_speed) + (up * d.y * pan_speed);
+
+        g_editor::camera.set_position(position + pan_offset);
+        g_editor::camera.set_target(target + pan_offset);
+        start = keybind_manager::cursor_pos();
       }
-      else if (pressed) pressed = false;*/
+      else
+        was_down = false;
     }
 
     { // zoom
