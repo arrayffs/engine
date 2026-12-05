@@ -8,6 +8,7 @@ set(ENGINE_SOURCES
     src/CorePlugin/Camera/Camera.cpp
     src/CorePlugin/Camera/OrbitalCamera.cpp
     src/GameWorld/BaseObject.cpp
+    src/Lighting/Raycast/Math.cpp
     src/Lighting/Raycast/Raycast.cpp
     src/Lighting/Program.cpp
     src/Lighting/ProgramFactory.cpp
@@ -26,6 +27,8 @@ set(ENGINE_HEADERS
     Include/CorePlugin/Camera/OrbitalCamera.h
     Include/GameWorld/BaseObject.h
     Include/GameWorld/GameWorld.h
+    Include/Lighting/Raycast/Math.h
+    Include/Lighting/Raycast/Ray.h
     Include/Lighting/Raycast/Raycast.h
     Include/Lighting/LightSource.h
     Include/Lighting/Program.h

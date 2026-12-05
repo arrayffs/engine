@@ -5,6 +5,7 @@
 #include "Editor.h"
 #include <EditorUI/EditorUI.h>
 #include <Keyboard/KeybindManager.h>
+#include <ObjectManipulation/Selector.h>
 
 #include <imgui.h>
 
@@ -25,18 +26,7 @@ int main()
   engine->set_main_camera(&g_editor::camera);
 
   AssetManager* asset_manager = AssetManager::inst();
-  auto cube = asset_manager->load_asset("res/Models/cube.obj");
-  if (cube.has_value())
-    engine->get_gameworld_instance()->add_object(cube.value(), glm::vec3(0.f, 1.f, 0.f));
-  else
-    Logger::error("Editor", "cube failed to load");
-
-  auto plate = asset_manager->load_asset("res/Models/plate.obj");
-  if (plate.has_value()) {
-    auto* object = engine->get_gameworld_instance()->add_object(plate.value(), glm::vec3(0.f, 0.f, 0.f));
-    object->set_hover(false);
-  } else
-    Logger::error("Editor", "plate failed to load");
+  Selector* selector = Selector::inst();
 
   engine->register_ui_layer([&]() {
     ImGui::Begin("Debug Window");
@@ -51,6 +41,7 @@ int main()
   do {
     keybind_manager::translate(engine->get_model());
     engine->set_view(g_editor::camera.get_view());
+    selector->poll();
 
     if (keybind_manager::keypress(GLFW_KEY_W)) {
       

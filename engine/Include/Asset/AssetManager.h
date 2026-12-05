@@ -36,6 +36,8 @@ public:
   {
     return idx < _assets.size() ? _assets[idx].get() : nullptr;
   }
+
+  inline std::unordered_map<std::string, AssetIdentifier> get_loaded() const { return _loaded; }
 };
 
 #endif // !_ASSET_MANAGER_H_

@@ -1,14 +1,18 @@
 set(EDITOR_SOURCES
     src/Main.cpp
-    src/Keyboard/KeybindManager.cpp
     src/EditorUI/EditorUI.cpp
+    src/EditorUI/Widgets/AssetPicker.cpp
     src/EditorUI/Widgets/DemoWidget.cpp
+    src/Keyboard/KeybindManager.cpp
+    src/ObjectManipulation/Selector.cpp
 )
 
 set(EDITOR_HEADERS
-  src/Keyboard/KeybindManager.h
   src/EditorUI/EditorUI.h
+  src/EditorUI/Widgets/AssetPicker.h
   src/EditorUI/Widgets/DemoWidget.h
+  src/Keyboard/KeybindManager.h
+  src/ObjectManipulation/Selector.h
 )
 
 add_executable(editor ${EDITOR_SOURCES} ${EDITOR_HEADERS})

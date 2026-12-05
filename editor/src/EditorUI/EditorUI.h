@@ -5,6 +5,7 @@
 #include <string>
 #include <functional>
 
+#include "Widgets/AssetPicker.h"
 #include "Widgets/DemoWidget.h"
 
 namespace editor::ui
@@ -46,7 +47,10 @@ namespace editor::ui
     },
 
     widget_state_t {
-      "Panels"
+      "Panels",
+      {
+        widget_state_t { "Asset Picker", widgets::asset_picker }
+      }
     },
 
     widget_state_t {

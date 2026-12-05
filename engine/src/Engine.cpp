@@ -46,6 +46,7 @@ bool Engine::draw_frame()
   glUniformMatrix4fv(u_view, 1, GL_FALSE, glm::value_ptr(_view));
 
   int u_position = glGetUniformLocation(program_id, "u_position");
+  int u_scale = glGetUniformLocation(program_id, "u_scale");
   int u_hovered = glGetUniformLocation(program_id, "u_hovered");
 
   int u_light_color = glGetUniformLocation(program_id, "u_light_color");
@@ -69,8 +70,10 @@ bool Engine::draw_frame()
   }
 
   for (BaseObject* obj : _world._objects) {
+    if (!obj) continue;
+
     glUniform1i(u_hovered, obj == hovered_object ? 1 : 0);
-    obj->render(u_position, program_id);
+    obj->render(u_position, u_scale, program_id);
   }
 
   static UI* ui = _window.get_ui_handle();

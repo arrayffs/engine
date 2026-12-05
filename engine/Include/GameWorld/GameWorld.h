@@ -17,18 +17,20 @@ public:
       delete[] p;
   }
 
-  BaseObject* add_object(AssetIdentifier asset, glm::vec3 position)
+  BaseObject* add_object(AssetIdentifier asset, glm::vec3 position, glm::vec3 scale = glm::vec3(1.f), size_t* out_idx = nullptr)
   {
     BaseObject* object = new BaseObject(asset);
     object->set_position(position);
+    object->set_scale(scale);
 
     _objects.push_back(object);
+    if (out_idx) *out_idx = _objects.size() - 1;
     return object;
   }
 
   void remove_object(size_t idx)
   {
     delete[] _objects[idx];
-    _objects.erase(_objects.begin() + idx);
+    _objects[idx] = nullptr;
   }
 };

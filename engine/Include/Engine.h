@@ -37,6 +37,7 @@ public:
   glm::mat4& get_model()  { return _model; }
   glm::mat4& get_view()   { return _view; }
   const glm::mat4& get_proj()   const { return _proj; }
+  glm::mat4 get_inverse_view_proj() { return glm::inverse(get_proj() * get_view()); }
   
   Window* get_window_instance() { return &_window; }
   GameWorld* get_gameworld_instance() { return &_world; }
