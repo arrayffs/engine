@@ -6,6 +6,7 @@ Material::Material(aiMaterial* mat)
 {
   aiColor3D color{ };
   aiString  path{ };
+  std::string dir = "res/Models/";
 
   if (mat->Get(AI_MATKEY_COLOR_DIFFUSE, color) == AI_SUCCESS) _diffuse = { color.r, color.g, color.b };
   if (mat->Get(AI_MATKEY_COLOR_AMBIENT, color) == AI_SUCCESS)
@@ -17,23 +18,24 @@ Material::Material(aiMaterial* mat)
   mat->Get(AI_MATKEY_OPACITY, _opacity);
 
   if (mat->GetTexture(aiTextureType_DIFFUSE, 0, &path) == AI_SUCCESS) {
-    _diffuse_texture = path.C_Str();
+    
+    _diffuse_tex = Texture(GL_TEXTURE_2D, dir + std::string(path.C_Str()));
     _diffuse = glm::vec3(1.f);
   }
   else if (mat->GetTexture(aiTextureType_OPACITY, 0, &path) == AI_SUCCESS) {
-    _diffuse_texture = path.C_Str();
+    _diffuse_tex = Texture(GL_TEXTURE_2D, dir + std::string(path.C_Str()));
     _diffuse = glm::vec3(1.f);
   }
 
   if (mat->GetTexture(aiTextureType_SPECULAR, 0, &path) == AI_SUCCESS) {
-    _specular_texture = path.C_Str();
+    _specular_tex = Texture(GL_TEXTURE_2D, dir + std::string(path.C_Str()));
     _specular = glm::vec3(1.f);
   }
-  if (mat->GetTexture(aiTextureType_NORMALS, 0, &path) == AI_SUCCESS) _normal_texture = path.C_Str();
+  if (mat->GetTexture(aiTextureType_NORMALS, 0, &path) == AI_SUCCESS) _normal_tex = Texture(GL_TEXTURE_2D, dir + std::string(path.C_Str()));
 
-  if (_normal_texture.empty() &&
+  if (!_normal_tex._valid_texture &&
     mat->GetTexture(aiTextureType_HEIGHT, 0, &path) == AI_SUCCESS)
-    _normal_texture = path.C_Str();
+    _normal_tex = Texture(GL_TEXTURE_2D, dir + std::string(path.C_Str()));
 
   _id = generate_hash();
 }
@@ -51,9 +53,9 @@ UNIQUE_MAT_ID Material::generate_hash()
 
 void Material::bind(int program_id)
 {
-  //if (_diffuse_texture.size())  _diffuse_texture.bind(GL_TEXTURE0);
-  //if (_specular_texture.size()) _specular_texture.bind(GL_TEXTURE1);
-  //if (_normal_texture.size())   _normal_texture.bind(GL_TEXTURE2);
+  if (_diffuse_tex._valid_texture) _diffuse_tex.bind(GL_TEXTURE0);
+  if (_specular_tex._valid_texture) _specular_tex.bind(GL_TEXTURE1);
+  if (_normal_tex._valid_texture) _normal_tex.bind(GL_TEXTURE2);
 
   static int cached_program_id = 0;
 
@@ -97,9 +99,9 @@ void Material::bind(int program_id)
   glUniform1f(uniform_fields.shininess, _shininess);
   glUniform1f(uniform_fields.opacity, _opacity);
 
-  glUniform1i(uniform_fields.has_diffuse_tex, 0);
-  glUniform1i(uniform_fields.has_specular_tex, 0);
-  glUniform1i(uniform_fields.has_normal_tex, 0);
+  glUniform1i(uniform_fields.has_diffuse_tex, _diffuse_tex._valid_texture ? 1 : 0);
+  glUniform1i(uniform_fields.has_specular_tex, _specular_tex._valid_texture ? 1 : 0);
+  glUniform1i(uniform_fields.has_normal_tex, _normal_tex._valid_texture ? 1 : 0);
 
   glUniform1i(uniform_fields.diffuse_sampler, 0);
   glUniform1i(uniform_fields.specular_sampler, 1);

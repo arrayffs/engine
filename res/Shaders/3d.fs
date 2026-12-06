@@ -24,13 +24,16 @@ struct Material {
 
 uniform vec3 u_light_color;
 uniform vec3 u_light_source;
+uniform int  u_light_affects;
 uniform vec3 u_camera_position;
+
 uniform int  u_hovered;
 
 out vec4 color;
 
 void main() {
   float gamma = 2.2;
+  float ambient_factor = 0.15;
 
   // ambient
   vec3 ambient = u_material.ambient;
@@ -40,7 +43,8 @@ void main() {
   vec3 normal = normalize(pass_normal);
   
   float diff = max(dot(normal, light_direction), 0.0);
-  vec3 diffuse = diff * u_material.diffuse;
+  vec3 diffuse = u_material.diffuse;
+  if (u_light_affects == 1) diffuse *= diff + ambient_factor;
   if (u_material.has_diffuse_tex) diffuse *= texture2D(u_material.diffuse_sampler, pass_texture).rgb;
   //diffuse = pow(diffuse, vec3(gamma));
 
@@ -50,7 +54,8 @@ void main() {
   vec3 reflection_direction = reflect(-light_direction, normal);
   
   float spec = pow(max(dot(view_direction, halfway_direction), 0.0), u_material.shininess);
-  vec3 specular = u_material.specular * spec * u_light_color;
+  vec3 specular = u_material.specular;
+  if (u_light_affects == 1) specular *= (spec + ambient_factor) * u_light_color;
 
   color = vec4(diffuse + specular, 1.f);
 
@@ -60,7 +65,7 @@ void main() {
   }
 
 
-  color += vec4(0.07, 0.07, 0.07, 0.0);
+//  color += vec4(0.07, 0.07, 0.07, 0.0);
 
   //color = vec4(hashColor(gl_PrimitiveID), 1.0);
   ////color = vec4(0.2, 0.2, 0.2, 1.0);

@@ -22,6 +22,7 @@ protected:
   Window _window  { };
   GameWorld _world  { };
   Camera* _main_camera { nullptr };
+  BaseObject* _skybox{ nullptr };
 
   glm::mat4 _model = glm::mat4(1.f);
   glm::mat4 _view = glm::lookAt(

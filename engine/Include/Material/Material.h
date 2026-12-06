@@ -3,6 +3,7 @@
 
 #include <string>
 
+#include "Texture.h"
 #include <assimp/scene.h>
 #include <glm/glm.hpp>
 
@@ -21,9 +22,9 @@ public:
   float _shininess    { 0.f };
   float _opacity      { 1.f };
 
-  std::string _diffuse_texture  { };
-  std::string _specular_texture { };
-  std::string _normal_texture   { };
+  Texture _diffuse_tex;
+  Texture _specular_tex;
+  Texture _normal_tex;
 
   Material() = default;
 
@@ -35,9 +36,9 @@ public:
     const glm::vec3& emissive,
     float shininess,
     float opacity,
-    std::string diffuse_tex = {},
-    std::string specular_tex = {},
-    std::string normal_tex = {})
+    Texture diffuse_tex = {},
+    Texture specular_tex = {},
+    Texture normal_tex = {})
     : _id(id),
       _diffuse(diffuse),
       _ambient(ambient),
@@ -45,9 +46,9 @@ public:
       _emissive(emissive),
       _shininess(shininess),
       _opacity(opacity),
-      _diffuse_texture(std::move(diffuse_tex)),
-      _specular_texture(std::move(specular_tex)),
-      _normal_texture(std::move(normal_tex))
+      _diffuse_tex(std::move(diffuse_tex)),
+      _specular_tex(std::move(specular_tex)),
+      _normal_tex(std::move(normal_tex))
   { }
 
   Material(aiMaterial* mat);

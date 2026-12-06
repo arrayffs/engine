@@ -13,6 +13,7 @@ set(ENGINE_SOURCES
     src/Lighting/Program.cpp
     src/Lighting/ProgramFactory.cpp
     src/Material/Material.cpp
+    src/Material/Texture.cpp
     src/Utility/Singleton.cpp
     src/Window/UI.cpp
     src/Window/Window.cpp
@@ -35,6 +36,7 @@ set(ENGINE_HEADERS
     Include/Lighting/ProgramFactory.h
     Include/Material/Material.h
     Include/Material/MaterialVendor.h
+    Include/Material/Texture.h
     Include/Utility/GLConfig.h
     Include/Utility/Logger.h
     Include/Utility/Singleton.h

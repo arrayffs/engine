@@ -2,29 +2,38 @@
 
 #include <Asset/AssetManager.h>
 
+struct EntityProperties
+{
+  bool hoverable{ true };
+  bool light_affects{ true };
+};
+
+struct ObjectTransforms
+{
+  int u_position;
+  int u_scale;
+  int u_light_affects;
+
+  int program_id;
+};
+
 class BaseObject
 {
 protected:
   AssetIdentifier _asset_id{};
+
+public:
   glm::vec3 _position{  };
   glm::vec3 _scale{  };
-  bool _hoverable{ false };
-public:
+
+  EntityProperties _properties{ };
+
   BaseObject() = default;
-  BaseObject(AssetIdentifier asset_id, bool hoverable = true)
-    :_asset_id(asset_id), _hoverable(hoverable)
+  BaseObject(AssetIdentifier asset_id, EntityProperties properties = EntityProperties { })
+    :_asset_id(asset_id), _properties(properties)
   { }
 
-  void render(int u_position, int u_scale, int u_material);
+  void render(const ObjectTransforms& transforms);
 
-  inline AssetIdentifier get_id() const { return _asset_id; }
-
-  inline void set_position(glm::vec3 position) { _position = position; }
-  inline glm::vec3 get_position() const { return _position; }
-
-  inline void set_scale(glm::vec3 scale) { _scale = scale; }
-  inline glm::vec3 get_scale() const { return _scale; }
-  
-  inline bool is_hoverable() const { return _hoverable; }
-  inline void set_hover(bool state) { _hoverable = state; }
+  inline AssetIdentifier get_id() const { return _asset_id; }  
 };

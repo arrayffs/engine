@@ -29,12 +29,8 @@ int main()
   Selector* selector = Selector::inst();
 
   engine->register_ui_layer([&]() {
-    ImGui::Begin("Debug Window");
-
     editor::ui::draw_navbar();
     editor::ui::widget_dispatcher();
-    
-    ImGui::End();
   });
 
   bool wireframe{ false };

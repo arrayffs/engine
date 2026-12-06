@@ -10,6 +10,13 @@ bool Engine::init()
 {
   Logger::message("Engine", "Initialized");
 
+  AssetManager* am = AssetManager::inst();
+  auto asset = am->load_asset("res/Models/skybox_v1.obj");
+  if (!asset.has_value()) 
+    return false;
+
+  _skybox = _world.add_object(asset.value(), glm::vec3(0.f), glm::vec3(0.25f), EntityProperties { .hoverable=false, .light_affects=false }, nullptr);
+ 
   return true;
 }
 
@@ -45,8 +52,6 @@ bool Engine::draw_frame()
   int u_view = glGetUniformLocation(program_id, "u_view");
   glUniformMatrix4fv(u_view, 1, GL_FALSE, glm::value_ptr(_view));
 
-  int u_position = glGetUniformLocation(program_id, "u_position");
-  int u_scale = glGetUniformLocation(program_id, "u_scale");
   int u_hovered = glGetUniformLocation(program_id, "u_hovered");
 
   int u_light_color = glGetUniformLocation(program_id, "u_light_color");
@@ -54,7 +59,7 @@ bool Engine::draw_frame()
   glUniform3fv(u_light_color, 1, glm::value_ptr(light_color));
 
   int u_light_source = glGetUniformLocation(program_id, "u_light_source");
-  glm::vec3 light_source = glm::vec3(0.f, 5.f, 0.f);
+  glm::vec3 light_source = glm::vec3(5.f, 5.f, 5.f);
   glUniform3fv(u_light_source, 1, glm::value_ptr(light_source));
 
   if (_main_camera) {
@@ -69,11 +74,19 @@ bool Engine::draw_frame()
     hovered_object = raycast->get_hovered_object(_window.calc_ndc());
   }
 
+  ObjectTransforms transforms = {
+    .u_position = glGetUniformLocation(program_id, "u_position"),
+    .u_scale = glGetUniformLocation(program_id, "u_scale"),
+    .u_light_affects = glGetUniformLocation(program_id, "u_light_affects"),
+
+    .program_id=program_id
+  };
+
   for (BaseObject* obj : _world._objects) {
     if (!obj) continue;
 
     glUniform1i(u_hovered, obj == hovered_object ? 1 : 0);
-    obj->render(u_position, u_scale, program_id);
+    obj->render(transforms);
   }
 
   static UI* ui = _window.get_ui_handle();

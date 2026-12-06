@@ -20,10 +20,10 @@ BaseObject* Raycast::get_hovered_object(glm::vec2 ndc)
 
   for (auto object : world->_objects) {
     if (!object) continue;
-    if (!object->is_hoverable()) continue;
+    if (!object->_properties.hoverable) continue;
 
     Asset* asset = asset_manager->get(object->get_id());
-    glm::vec3 position = object->get_position();
+    glm::vec3 position = object->_position;
     auto intersect = raycast::intersect_aabb(ray, asset->_bounding_box.first + position, asset->_bounding_box.second + position);
     if (!intersect.has_value()) continue;
 

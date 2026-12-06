@@ -42,9 +42,9 @@ Asset Asset::load_from_file(std::string filepath)
     aiMesh* amesh = scene->mMeshes[i];
 
     Material material(scene->mMaterials[amesh->mMaterialIndex]);
-    if (!material._diffuse_texture.empty())  material._diffuse_texture = directory + material._diffuse_texture;
-    if (!material._specular_texture.empty()) material._specular_texture = directory + material._specular_texture;
-    if (!material._normal_texture.empty())   material._normal_texture = directory + material._normal_texture;
+    //if (!material._diffuse_tex._valid_texture)  material._diffuse_tex = Texture(GL_TEXTURE_2D, directory + material._diffuse_tex);
+    //if (!material._specular_tex._valid_texture) material._specular_tex = directory + material._specular_tex;
+    //if (!material._normal_tex._valid_texture)   material._normal_tex = directory + material._normal_tex;
 
     std::vector<vertex_t> vertices;
     vertices.reserve(amesh->mNumVertices);

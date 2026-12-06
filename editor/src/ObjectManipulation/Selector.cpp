@@ -5,6 +5,8 @@
 #include <Lighting/Raycast/Raycast.h>
 #include <Lighting/Raycast/Math.h>
 
+#include <imgui.h>
+
 void Selector::poll()
 {
   if (_selected_object) handle_selected();
@@ -17,6 +19,7 @@ void Selector::handle_selected()
   static Raycast* raycast = Raycast::inst();
   static Window* window = Engine::inst()->get_window_instance();
   static Engine* engine = Engine::inst();
+  static AssetManager* asset_manager = AssetManager::inst();
 
   static Axis axis { X };
   static bool dragging = false;
@@ -52,7 +55,7 @@ void Selector::handle_selected()
     auto& control = _controls[(int)axis];
 
     Ray mouse_ray = raycast::screen_to_ray(window->calc_ndc(), engine->get_inverse_view_proj());
-    glm::vec3 control_start = control.first->get_position();
+    glm::vec3 control_start = control.first->_position;
     glm::vec3 control_direction = control_start;
     switch (axis)
     {
@@ -72,10 +75,10 @@ void Selector::handle_selected()
       return;
     
     auto diff = closest_param.value() * control_direction;
-    for (auto& c: _controls)
-      c.first->set_position(c.first->get_position() + diff);
+    for (auto& c : _controls)
+      c.first->_position = c.first->_position + diff;
 
-    _selected_object->set_position(_selected_object->get_position() + diff);
+    _selected_object->_position = _selected_object->_position + diff;
 
     return;
   }
@@ -87,6 +90,14 @@ void Selector::handle_selected()
       return;
     }
   }
+
+  _selected_object = object;
+  auto asset = asset_manager->get(_selected_object->get_id());
+  auto origin = _selected_object->_position;
+
+  _controls[0].first->_position = glm::vec3(asset->_bounding_box.second.x + 1.f, origin.y, origin.z);
+  _controls[1].first->_position = glm::vec3(origin.x, asset->_bounding_box.second.y + 1.f, origin.z);
+  _controls[2].first->_position = glm::vec3(origin.x, origin.y, asset->_bounding_box.second.z + 1.f);
 }
 
 void Selector::handle_unselected()
@@ -115,9 +126,9 @@ void Selector::handle_unselected()
   }
   
   auto asset = asset_manager->get(_selected_object->get_id());
-  auto origin = _selected_object->get_position();
+  auto origin = _selected_object->_position;
 
-  _controls[0].first = game_world->add_object(_selector_asset, glm::vec3(asset->_bounding_box.second.x + 1.f, origin.y, origin.z), glm::vec3(0.25f, 0.25f, 0.25f), &_controls[0].second);
-  _controls[1].first = game_world->add_object(_selector_asset, glm::vec3(origin.x, asset->_bounding_box.second.y + 1.f, origin.z), glm::vec3(0.25f, 0.25f, 0.25f), &_controls[1].second);
-  _controls[2].first = game_world->add_object(_selector_asset, glm::vec3(origin.x, origin.y, asset->_bounding_box.second.z + 1.f), glm::vec3(0.25f, 0.25f, 0.25f), &_controls[2].second);
+  _controls[0].first = game_world->add_object(_selector_asset, glm::vec3(asset->_bounding_box.second.x + 1.f, origin.y, origin.z), glm::vec3(0.25f, 0.25f, 0.25f), EntityProperties { .light_affects=false }, &_controls[0].second);
+  _controls[1].first = game_world->add_object(_selector_asset, glm::vec3(origin.x, asset->_bounding_box.second.y + 1.f, origin.z), glm::vec3(0.25f, 0.25f, 0.25f), EntityProperties { .light_affects=false }, &_controls[1].second);
+  _controls[2].first = game_world->add_object(_selector_asset, glm::vec3(origin.x, origin.y, asset->_bounding_box.second.z + 1.f), glm::vec3(0.25f, 0.25f, 0.25f), EntityProperties { .light_affects=false }, &_controls[2].second);
 }

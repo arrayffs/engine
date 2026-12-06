@@ -3,7 +3,9 @@ set(EDITOR_SOURCES
     src/EditorUI/EditorUI.cpp
     src/EditorUI/Widgets/AssetPicker.cpp
     src/EditorUI/Widgets/DemoWidget.cpp
+    src/EditorUI/Widgets/PropertyEditor.cpp
     src/Keyboard/KeybindManager.cpp
+    src/ObjectManipulation/SelectedItem.cpp
     src/ObjectManipulation/Selector.cpp
 )
 
@@ -11,7 +13,9 @@ set(EDITOR_HEADERS
   src/EditorUI/EditorUI.h
   src/EditorUI/Widgets/AssetPicker.h
   src/EditorUI/Widgets/DemoWidget.h
+  src/EditorUI/Widgets/PropertyEditor.h
   src/Keyboard/KeybindManager.h
+  src/ObjectManipulation/SelectedItem.h
   src/ObjectManipulation/Selector.h
 )
 

@@ -7,6 +7,7 @@
 
 #include "Widgets/AssetPicker.h"
 #include "Widgets/DemoWidget.h"
+#include "Widgets/PropertyEditor.h"
 
 namespace editor::ui
 {
@@ -49,7 +50,8 @@ namespace editor::ui
     widget_state_t {
       "Panels",
       {
-        widget_state_t { "Asset Picker", widgets::asset_picker }
+        widget_state_t { "Asset Picker", widgets::asset_picker },
+        widget_state_t { "Property Editor", widgets::property_editor },
       }
     },
 
